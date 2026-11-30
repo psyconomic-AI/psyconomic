@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Psyconomic</title>
+<meta name="description" content="Psyconomic builds memory-first intelligence: PCC, a brain for robots inspired by the human brain, and WINA, memory-first language models.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -39,14 +40,22 @@ a{color:inherit;text-decoration:none}
 .hero h1{
   font-family:var(--serif);font-size:clamp(2.4rem,5.5vw,4.5rem);
   font-weight:400;line-height:1.12;letter-spacing:-0.025em;
-  max-width:760px;margin:0 auto 1.5rem;
+  max-width:880px;margin:0 auto 1.5rem;text-wrap:balance;
   opacity:0;animation:fadeUp .9s ease forwards .3s;
 }
 .hero-sub{
   font-size:clamp(0.95rem,1.6vw,1.1rem);line-height:1.75;
-  color:var(--g500);max-width:520px;margin:0 auto;
+  color:var(--g500);max-width:560px;margin:0 auto;
   opacity:0;animation:fadeUp .9s ease forwards .55s;
 }
+.hero-btns{display:flex;gap:.8rem;justify-content:center;margin-top:2rem;
+  opacity:0;animation:fadeUp .9s ease forwards .8s}
+.btn-dark{display:inline-block;background:var(--black);color:var(--white);
+  padding:.7rem 1.8rem;border-radius:999px;font-weight:600;font-size:.85rem;transition:opacity .15s,transform .15s}
+.btn-line{display:inline-block;border:1px solid var(--g300);color:var(--black);
+  padding:.7rem 1.8rem;border-radius:999px;font-weight:600;font-size:.85rem;transition:border-color .15s,transform .15s}
+.btn-dark:hover{opacity:.85;transform:translateY(-1px)}
+.btn-line:hover{border-color:var(--black);transform:translateY(-1px)}
 
 /* WHAT WE DO */
 .what{padding:6rem 2rem;max-width:1200px;margin:0 auto}
@@ -56,12 +65,37 @@ a{color:inherit;text-decoration:none}
   letter-spacing:.14em;color:var(--g400);margin-bottom:.6rem}
 .what-title{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);
   font-weight:400;line-height:1.25;letter-spacing:-0.015em}
+.what-lead{font-size:.95rem;line-height:1.7;color:var(--g500);margin-top:1rem;max-width:420px}
 .what-cards{display:flex;flex-direction:column;gap:1.5rem}
 .wc{border:1px solid var(--g100);border-radius:14px;padding:2rem;
   transition:border-color .25s,transform .25s}
 .wc:hover{border-color:var(--g300);transform:translateY(-2px)}
 .wc h3{font-size:.95rem;font-weight:600;margin-bottom:.4rem;letter-spacing:-0.01em}
 .wc p{font-size:.85rem;line-height:1.65;color:var(--g500)}
+.wc-tag{display:inline-block;font-size:.6rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--g400);margin-bottom:.5rem}
+
+/* PCC (new) */
+.pcc{background:var(--off);border-top:1px solid var(--g100);border-bottom:1px solid var(--g100)}
+.pcc .what{padding-top:6rem;padding-bottom:6rem}
+.brain-map{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.bm{background:var(--white);border:1px solid var(--g100);border-radius:12px;padding:1rem 1.1rem;
+  transition:border-color .25s,transform .25s}
+.bm:hover{border-color:var(--g300);transform:translateY(-2px)}
+.bm-area{font-size:.68rem;color:var(--g400);margin-bottom:.2rem}
+.bm-part{font-family:var(--serif);font-size:1.05rem}
+.bm.hub{grid-column:1 / -1;background:var(--black);color:var(--white);border-color:var(--black);text-align:center}
+.bm.hub .bm-area{color:var(--g300)}
+.unique{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;margin-top:.2rem}
+.unique li{list-style:none;font-size:.85rem;color:var(--g600);line-height:1.5;padding-left:1.1rem;position:relative}
+.unique li::before{content:'';position:absolute;left:0;top:.55rem;width:6px;height:6px;border-radius:50%;background:var(--black)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.4rem}
+.path-step{border-top:2px solid var(--black);padding-top:.8rem}
+.path-step:nth-child(2){border-top-color:var(--g400)}
+.path-step:nth-child(3){border-top-color:var(--g100)}
+.path-step span{display:block;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--g400);margin-bottom:.3rem}
+.path-step b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;margin-bottom:.2rem}
+.path-step p{font-size:.8rem}
 
 /* NUMBERS */
 .nums-bg{background:var(--black);color:var(--white);overflow:hidden;position:relative}
@@ -71,15 +105,18 @@ a{color:inherit;text-decoration:none}
 .nums-head h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);
   font-weight:400;letter-spacing:-0.015em;line-height:1.25}
 .nums-head p{font-size:.9rem;color:var(--g400);margin-top:.5rem}
+.nums-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--g400);text-align:center;margin:0 0 .2rem}
 .nums-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
   border-top:1px solid rgba(255,255,255,.08)}
+.nums-grid + .nums-label{margin-top:2.5rem}
 .nc{padding:2.5rem 1rem 2.5rem 0;text-align:center}
 .nc-val{font-family:var(--serif);font-size:2.6rem;font-weight:400;
   line-height:1;letter-spacing:-0.03em;margin-bottom:.35rem}
 .nc-lab{font-size:.75rem;color:var(--g400);line-height:1.4}
 
-/* UPCOMING PRODUCT */
-.product{padding:6rem 2rem;max-width:1200px;margin:0 auto}
+/* PRODUCTS */
+.product{padding:6rem 2rem;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:2rem}
 .product-card{
   background:var(--off);border:1px solid var(--g100);border-radius:20px;
   overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:420px;
@@ -160,7 +197,10 @@ footer a:hover{color:var(--black)}
   .nav-right .desk{display:none}
   .nav-inner{padding:0 1.25rem}
   .hero{padding:6rem 1.5rem}
+  .hero-btns{flex-direction:column;align-items:center}
   .what{padding:4rem 1.5rem}
+  .pcc .what{padding-top:4rem;padding-bottom:4rem}
+  .brain-map,.unique,.path{grid-template-columns:1fr}
   .product{padding:4rem 1.5rem}
   .nums-grid{grid-template-columns:1fr}
   .nums-inner{padding:3.5rem 1.5rem}
@@ -168,7 +208,7 @@ footer a:hover{color:var(--black)}
   .cta{padding:4rem 1.5rem}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero h1,.hero-sub{animation:none;opacity:1}
+  .hero h1,.hero-sub,.hero-btns{animation:none;opacity:1}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -183,7 +223,9 @@ footer a:hover{color:var(--black)}
     </a>
     <div class="nav-right">
       <a href="#what" class="desk">Research</a>
-      <a href="#product" class="desk">Product</a>
+      <a href="#pcc" class="desk">PCC</a>
+      <a href="#product" class="desk">Products</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
 </header>
@@ -192,8 +234,12 @@ footer a:hover{color:var(--black)}
 <section class="hero">
   <canvas class="hero-canvas" id="heroCanvas"></canvas>
   <div class="hero-content">
-    <h1>We're rethinking how neural networks scale</h1>
-    <p class="hero-sub">Psyconomic is an independent AI research company developing memory-first neural architectures for efficient, persistent intelligence across long conversations, devices, and embodied systems.</p>
+    <h1>Building the brain for robots that learn like we do</h1>
+    <p class="hero-sub">Psyconomic is an independent AI research company building memory-first intelligence: PCC, a brain for robots inspired by the human brain, and WINA, memory-first language models.</p>
+    <div class="hero-btns">
+      <a href="#pcc" class="btn-dark">Explore PCC</a>
+      <a href="#contact" class="btn-line">Contact us</a>
+    </div>
   </div>
 </section>
 
@@ -202,28 +248,89 @@ footer a:hover{color:var(--black)}
   <div class="what-inner">
     <div class="what-left reveal">
       <div class="what-eyebrow">Our Research</div>
-      <h2 class="what-title">Building AI that can remember, reason, and continue learning</h2>
+      <h2 class="what-title">Intelligence that remembers, learns and keeps improving</h2>
+      <p class="what-lead">One idea runs through everything we build: intelligence should carry its experience forward, learn from it, and become better every day. We pursue it in conversation and in the physical world.</p>
     </div>
     <div class="what-cards">
       <div class="wc reveal">
+        <span class="wc-tag">PCC</span>
+        <h3>A brain for robots</h3>
+        <p>A brain with parts, inspired by the human brain. It thinks before it acts, knows how sure it is, makes its own choices, and keeps learning on the robot itself.</p>
+      </div>
+      <div class="wc reveal">
+        <span class="wc-tag">WINA</span>
         <h3>Efficient sequence intelligence</h3>
         <p>We are investigating alternatives to repeatedly processing an entire growing context. WINA is designed around bounded recurrent computation so long interactions can remain practical as history grows.</p>
       </div>
       <div class="wc reveal">
+        <span class="wc-tag">WINA</span>
         <h3>Persistent memory and continuity</h3>
         <p>Our research combines active neural state with selective long-term recall, allowing an AI system to recover relevant facts, decisions, and prior interactions without loading every stored token into the active sequence.</p>
       </div>
       <div class="wc reveal">
+        <span class="wc-tag">Research</span>
         <h3>Measured engineering progress</h3>
         <p>Small-scale experiments have tested causal processing, recurrent inference, memory-augmented conversation flows, and technical sequence paths up to 32K tokens. Larger training and matched independent benchmarks remain ahead.</p>
       </div>
       <div class="wc reveal">
+        <span class="wc-tag">Research</span>
         <h3>Long-horizon cognitive research</h3>
         <p>Beyond chat, we are studying how persistent memory, planning, simulation, self-evaluation, and embodied feedback could support more continuous artificial cognition and rigorous scientific research into machine consciousness.</p>
       </div>
     </div>
   </div>
 </section>
+
+<!-- PCC (NEW) -->
+<div class="pcc" id="pcc">
+  <section class="what">
+    <div class="what-inner">
+      <div class="what-left reveal">
+        <div class="what-eyebrow">PCC · A brain for robots</div>
+        <h2 class="what-title">21 parts inspired by the human brain, all talking through one hub</h2>
+        <p class="what-lead">Today’s humanoid robots run on large learned vision-to-action models. PCC gives a robot a brain with parts, each with a clear job, so it can think, choose and keep learning.</p>
+      </div>
+      <div class="what-cards">
+        <div class="brain-map reveal">
+          <div class="bm"><div class="bm-area">Hippocampus</div><div class="bm-part">Episodic memory</div></div>
+          <div class="bm"><div class="bm-area">Neocortex</div><div class="bm-part">Knowledge memory</div></div>
+          <div class="bm"><div class="bm-area">Prefrontal cortex</div><div class="bm-part">Planner + choice</div></div>
+          <div class="bm"><div class="bm-area">Dopamine system</div><div class="bm-part">Reward + curiosity</div></div>
+          <div class="bm"><div class="bm-area">Anterior cingulate</div><div class="bm-part">Doubt detector</div></div>
+          <div class="bm"><div class="bm-area">Insula (self-sense)</div><div class="bm-part">Self-model + mood</div></div>
+          <div class="bm"><div class="bm-area">Amygdala</div><div class="bm-part">Own caution</div></div>
+          <div class="bm"><div class="bm-area">Language areas</div><div class="bm-part">Language</div></div>
+          <div class="bm"><div class="bm-area">Attention networks</div><div class="bm-part">Attention</div></div>
+          <div class="bm"><div class="bm-area">Sleep replay</div><div class="bm-part">Learning while it rests</div></div>
+          <div class="bm hub"><div class="bm-area">Thalamus–cortex hub</div><div class="bm-part">Workspace + broadcast</div></div>
+        </div>
+        <div class="wc reveal">
+          <h3>How it learns</h3>
+          <p>While working, it practises. While charging or idle, it updates itself and keeps the new version once it proves at least as good. On the next run, it is a better version of itself.</p>
+        </div>
+        <div class="wc reveal">
+          <h3>What makes it unique</h3>
+          <ul class="unique">
+            <li>Thinks before it acts</li>
+            <li>Knows how sure it is</li>
+            <li>Has drives of its own: caution and curiosity</li>
+            <li>Learns on the robot, every day</li>
+            <li>Listens to its real owner</li>
+            <li>Explains every choice in plain words</li>
+          </ul>
+        </div>
+        <div class="wc reveal">
+          <h3>Our path: brain first, then the body</h3>
+          <div class="path">
+            <div class="path-step"><span>Now</span><b>The brain</b><p>PCC, built and tested in simulation.</p></div>
+            <div class="path-step"><span>With partners</span><b>Real robot bodies</b><p>Bringing PCC into real robots with design partners.</p></div>
+            <div class="path-step"><span>Vision</span><b>A Psyconomic robot</b><p>Our brain in our own body, learning any place it works in.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <!-- NUMBERS -->
 <div class="nums-bg">
@@ -236,6 +343,14 @@ footer a:hover{color:var(--black)}
       <h2>Research progress, by the numbers</h2>
       <p>Current small-scale engineering evidence, not production claims</p>
     </div>
+    <div class="nums-label reveal">PCC · robot brain in physics simulation</div>
+    <div class="nums-grid reveal">
+      <div class="nc"><div class="nc-val">21</div><div class="nc-lab">Brain parts working in one loop</div></div>
+      <div class="nc"><div class="nc-val">29/32</div><div class="nc-lab">Coffees made end to end by a simulated humanoid in our training kitchen</div></div>
+      <div class="nc"><div class="nc-val">26</div><div class="nc-lab">Automated tests check the brain’s parts</div></div>
+      <div class="nc"><div class="nc-val">Self</div><div class="nc-lab">Learns from its own experience</div></div>
+    </div>
+    <div class="nums-label reveal">WINA · memory-first language models</div>
     <div class="nums-grid reveal">
       <div class="nc"><div class="nc-val">32K</div><div class="nc-lab">Technical sequence path tested</div></div>
       <div class="nc"><div class="nc-val">259M</div><div class="nc-lab">Largest WINA-style scale test</div></div>
@@ -245,16 +360,37 @@ footer a:hover{color:var(--black)}
   </div>
 </div>
 
-<!-- UPCOMING PRODUCT -->
+<!-- PRODUCTS -->
 <section class="product" id="product">
+  <div class="product-card reveal">
+    <div class="product-text">
+      <div class="product-badge">Working with design partners</div>
+      <h2 class="product-name">PCC, the brain for robots</h2>
+      <p class="product-desc">A brain with parts that thinks before it acts, knows how sure it is, makes its own choices and keeps learning on the job. Built and tested in simulation today, and moving into real robot bodies with design partners.</p>
+    </div>
+    <div class="product-visual">
+      <canvas class="prod-canvas"></canvas>
+      <div class="pv-center">
+        <div class="pv-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="14" cy="14" r="3"/>
+            <circle cx="5" cy="7" r="2" opacity=".6"/><circle cx="23" cy="7" r="2" opacity=".6"/>
+            <circle cx="5" cy="21" r="2" opacity=".6"/><circle cx="23" cy="21" r="2" opacity=".6"/>
+            <path d="M7 8l4.5 4M21 8l-4.5 4M7 20l4.5-4M21 20l-4.5-4" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="pv-soon">In development</div>
+      </div>
+    </div>
+  </div>
   <div class="product-card reveal">
     <div class="product-text">
       <div class="product-badge">Upcoming</div>
       <h2 class="product-name">WINA is moving from research to product</h2>
-      <p class="product-desc">Our first product will turn the patent-pending WINA research into a usable conversational AI with persistent memory and selective recall. The next milestone is a larger trained model, rigorous comparison against matched baselines, and real-world evaluation.</p>
+      <p class="product-desc">Our first language product will turn the patent-pending WINA research into a usable conversational AI with persistent memory and selective recall. The next milestone is a larger trained model, rigorous comparison against matched baselines, and real-world evaluation.</p>
     </div>
     <div class="product-visual">
-      <canvas id="prodCanvas"></canvas>
+      <canvas class="prod-canvas"></canvas>
       <div class="pv-center">
         <div class="pv-icon">
           <svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round">
@@ -270,15 +406,23 @@ footer a:hover{color:var(--black)}
 
 <!-- MISSION -->
 <section class="mission reveal">
-  <p>Our immediate goal is practical AI that remembers more while repeating less computation. Our long-term research asks a deeper question: can persistent memory and continuous experience help artificial systems develop richer, more coherent forms of <em>intelligence</em>?</p>
+  <p>Our immediate goal is practical AI that remembers, learns from experience and keeps improving, in conversation and in the physical world. Our long-term research asks a deeper question: can persistent memory and continuous experience help artificial systems develop richer, more coherent forms of <em>intelligence</em>?</p>
 </section>
 
-
+<!-- CONTACT (NEW) -->
+<section class="cta" id="contact">
+  <h2>Work with us</h2>
+  <p>Investors, robot makers and research partners: we would love to hear from you.</p>
+  <!-- Replace YOUR-EMAIL with your real contact address -->
+  <a class="cta-btn" href="mailto:YOUR-EMAIL">Get in touch</a>
+</section>
 
 <!-- FOOTER -->
 <footer>
-  <span>© 2026 Psyconomic</span>
+  <span>© 2026 Psyconomic · Suraj Tripathi, Founder &amp; CEO</span>
   <div class="footer-links">
+    <a href="#pcc">PCC</a>
+    <a href="#product">Products</a>
     <a href="https://psyconomic.com">psyconomic.com</a>
   </div>
 </footer>
@@ -296,7 +440,7 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   if(!c)return;
   const ctx=c.getContext('2d');
   let w,h,t=0;
-  function resize(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio)}
+  function resize(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;ctx.setTransform(1,0,0,1,0,0);ctx.scale(devicePixelRatio,devicePixelRatio)}
   resize();window.addEventListener('resize',resize);
   function draw(){
     const cw=c.offsetWidth,ch=c.offsetHeight;
@@ -318,16 +462,15 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
   draw();
 })();
 
-// Product card canvas
-(function(){
-  const c=document.getElementById('prodCanvas');
-  if(!c)return;
+// Product card canvases (one animation per card)
+document.querySelectorAll('.prod-canvas').forEach(function(c){
   const ctx=c.getContext('2d');
-  let w,h,t=0;
+  let t=Math.random()*10;
   const dots=[];
   function resize(){
-    w=c.width=c.offsetWidth*devicePixelRatio;
-    h=c.height=c.offsetHeight*devicePixelRatio;
+    c.width=c.offsetWidth*devicePixelRatio;
+    c.height=c.offsetHeight*devicePixelRatio;
+    ctx.setTransform(1,0,0,1,0,0);
     ctx.scale(devicePixelRatio,devicePixelRatio);
   }
   resize();
@@ -363,7 +506,7 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     requestAnimationFrame(draw);
   }
   draw();
-})();
+});
 </script>
 </body>
 </html>
